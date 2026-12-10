@@ -1,52 +1,76 @@
-## StudentPerformanceModelEndtoEndProject 
+# Student Performance Prediction
 
-How to Run the Project (Step-by-Step Guide)
+A Flask web application that estimates a student's math score from their student context, reading score, and writing score.
 
-Use Python 3.12 for this project. The saved model artifacts were created with scikit-learn 1.3.2; newer versions may fail when loading the preprocessor.
+- **Live demo:** [studentperfomancemodelendtoend.onrender.com](https://studentperfomancemodelendtoend.onrender.com)
+- **Prediction form:** [Open the prediction form](https://studentperfomancemodelendtoend.onrender.com/predictdata)
 
-1.Clone the Repository
-Begin by cloning the project to your local machine:
-git clone <your-repository-url>
+> The result is a model estimate for reflection, not an official grade or a measure of a student's ability.
 
-2.Create an Environment and Install Dependencies
-Open PowerShell in the project root directory. First verify that Python 3.12 is available:
-py -3.12 --version
+## What the app uses
 
-It must print Python 3.12.x. If it prints another version, install Python 3.12 before continuing.
+The prediction form accepts:
 
-Create and activate a virtual environment, then install the packages:
-```
+- Gender
+- Dataset race/ethnicity group (A-E)
+- Parental education level
+- Lunch type
+- Test preparation status
+- Reading and writing scores (0-100)
+
+The saved preprocessing pipeline transforms these inputs before the trained regression model estimates the math score.
+
+## Run locally
+
+Use Python 3.12. The saved model artifacts were created with scikit-learn 1.3.2, so the dependency versions in `requirements.txt` are intentionally constrained for compatibility.
+
+In PowerShell, from the project root:
+
+```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+python app.py
 ```
 
-To run the notebooks with this same environment, register it as a Jupyter kernel:
-```
+Open the app at [http://127.0.0.1:5000](http://127.0.0.1:5000). The prediction form is at [http://127.0.0.1:5000/predictdata](http://127.0.0.1:5000/predictdata).
+
+## Notebooks
+
+The `notebook/` directory contains the exploratory analysis and model-training notebooks:
+
+- `1 . EDA STUDENT PERFORMANCE .ipynb`
+- `2. MODEL TRAINING.ipynb`
+
+To use the same environment as the app from Jupyter, install and register a kernel:
+
+```powershell
 python -m pip install ipykernel
 python -m ipykernel install --user --name student-performance-py312 --display-name "Python 3.12 (Student Performance)"
 ```
 
-Then open the notebook and select **Python 3.12 (Student Performance)** as the kernel. If CatBoost is missing in an already-open notebook, stop and restart the kernel after installing the dependencies, or run:
+Then select **Python 3.12 (Student Performance)** as the notebook kernel.
+
+## Project layout
+
+```text
+app.py                  Flask routes and form handling
+src/
+  components/           Data ingestion, transformation, and model training
+  pipeline/             Prediction and training pipelines
+artifacts/
+  model.pkl             Trained regression model
+  preprocessor.pkl      Fitted feature preprocessor
+notebook/               Exploratory analysis and training notebooks
+templates/              Flask HTML templates
+static/                 CSS and other static assets
+Dockerfile              Production container configuration
+requirements.txt        Python dependencies
 ```
-python -m pip install catboost
-```
 
-3.Run the Application
-Launch the app:
-```
-python app.py
-```
+## Deployment
 
-4.Access the Web Application
-Once the server is running, navigate to the following link in your browser:
-http://127.0.0.1:5000
+The app is deployed on Render from the `main` branch. The `Dockerfile` installs the requirements and starts the Flask WSGI app with Gunicorn, binding to Render's `PORT`.
 
-5.Access the Prediction Interface
-To use the model prediction interface, append /predictdata to the URL:
-http://127.0.0.1:5000/predictdata
-
-
-
-
-
+The current service uses Render's Free plan. Free instances spin down when idle, so the first request after inactivity may take around 50 seconds or longer. New commits pushed to `main` trigger an automatic deployment.
