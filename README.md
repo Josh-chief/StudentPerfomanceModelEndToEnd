@@ -15,13 +15,28 @@ py -3.12 --version
 It must print Python 3.12.x. If it prints another version, install Python 3.12 before continuing.
 
 Create and activate a virtual environment, then install the packages:
+```
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+```
+
+To run the notebooks with this same environment, register it as a Jupyter kernel:
+```
+python -m pip install ipykernel
+python -m ipykernel install --user --name student-performance-py312 --display-name "Python 3.12 (Student Performance)"
+```
+
+Then open the notebook and select **Python 3.12 (Student Performance)** as the kernel. If CatBoost is missing in an already-open notebook, stop and restart the kernel after installing the dependencies, or run:
+```
+python -m pip install catboost
+```
 
 3.Run the Application
 Launch the app:
+```
 python app.py
+```
 
 4.Access the Web Application
 Once the server is running, navigate to the following link in your browser:

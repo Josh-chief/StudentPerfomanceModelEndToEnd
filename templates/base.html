@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f8fc">
+    <title>{% block title %}ScorePath | Student performance{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="{{ url_for('index') }}" aria-label="ScorePath home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M7 23.5V8.5h4.2l4.8 7 4.8-7H25v15h-4v-8.8L16 22l-5-7.3v8.8H7Z" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span>ScorePath<span class="brand-period">.</span></span>
+            </a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a class="nav-link" href="{{ url_for('index') }}#how-it-works">How it works</a>
+                <a class="button button-small button-dark" href="{{ url_for('predict_datapoint') }}">Try the predictor <span aria-hidden="true">→</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a class="brand brand-footer" href="{{ url_for('index') }}">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M7 23.5V8.5h4.2l4.8 7 4.8-7H25v15h-4v-8.8L16 22l-5-7.3v8.8H7Z" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span>ScorePath<span class="brand-period">.</span></span>
+            </a>
+            <p>For learning and exploration. A model estimate is not an official grade or a measure of a student's potential.</p>
+        </div>
+    </footer>
+</body>
+</html>

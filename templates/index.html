@@ -1,2 +1,94 @@
-<h1>Welcome to the homepage</h1>
+{% extends "base.html" %}
 
+{% block title %}ScorePath | A clearer view of student performance{% endblock %}
+
+{% block content %}
+<section class="landing-hero">
+    <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Student performance, made clearer</p>
+        <h1>Every score is a <span>starting point.</span></h1>
+        <p class="hero-lede">Explore a model-based math score estimate using reading, writing, and student context. Simple inputs, a helpful result, and no account required.</p>
+        <div class="hero-actions">
+            <a class="button button-primary" href="{{ url_for('predict_datapoint') }}">Make a prediction <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-footnote">
+            <span class="check-icon" aria-hidden="true">✓</span>
+            A quick learning tool, not a judgment of a student
+        </div>
+    </div>
+
+    <div class="hero-art" aria-label="A simple three-step prediction process">
+        <div class="art-glow"></div>
+        <div class="insight-card">
+            <div class="insight-card-top">
+                <span class="insight-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M4 18.5V12m5 6.5V6m5 12.5v-4m5 4V9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="soft-badge"><span></span> A simple process</span>
+            </div>
+            <p class="card-kicker">YOUR NEXT STEP</p>
+            <h2>Turn a few inputs into a useful estimate.</h2>
+            <div class="process-list">
+                <div class="process-row">
+                    <span class="process-number">01</span>
+                    <span class="process-copy"><strong>Share the context</strong><small>Student and course details</small></span>
+                    <span class="process-check" aria-hidden="true">✓</span>
+                </div>
+                <div class="process-row">
+                    <span class="process-number">02</span>
+                    <span class="process-copy"><strong>Add reading &amp; writing</strong><small>Scores from 0 to 100</small></span>
+                    <span class="process-check" aria-hidden="true">✓</span>
+                </div>
+                <div class="process-row process-row-last">
+                    <span class="process-number">03</span>
+                    <span class="process-copy"><strong>Review the estimate</strong><small>A starting point for reflection</small></span>
+                    <span class="process-arrow" aria-hidden="true">↗</span>
+                </div>
+            </div>
+            <div class="card-bottom-note">
+                <span class="note-spark" aria-hidden="true">✦</span>
+                <span>Designed to be quick, clear, and easy to use.</span>
+            </div>
+        </div>
+        <span class="art-decoration art-decoration-one" aria-hidden="true"></span>
+        <span class="art-decoration art-decoration-two" aria-hidden="true"></span>
+    </div>
+</section>
+
+<section class="how-section" id="how-it-works">
+    <div class="section-heading">
+        <p class="eyebrow">HOW IT WORKS</p>
+        <h2>Clear from the first click.</h2>
+        <p>Three small steps. One estimate to help guide your next conversation.</p>
+    </div>
+    <div class="steps-grid">
+        <article class="step-card">
+            <span class="step-icon step-icon-blue" aria-hidden="true">01</span>
+            <h3>Add student context</h3>
+            <p>Choose the details requested by the model. If you don't know a dataset category, don't guess.</p>
+        </article>
+        <article class="step-card">
+            <span class="step-icon step-icon-violet" aria-hidden="true">02</span>
+            <h3>Enter two scores</h3>
+            <p>Use the student's reading and writing scores on a 0–100 scale.</p>
+        </article>
+        <article class="step-card">
+            <span class="step-icon step-icon-green" aria-hidden="true">03</span>
+            <h3>Review the estimate</h3>
+            <p>See the model's predicted math score and treat it as a guide—not a guarantee.</p>
+        </article>
+    </div>
+</section>
+
+<section class="closing-cta">
+    <div>
+        <p class="eyebrow eyebrow-light">READY WHEN YOU ARE</p>
+        <h2>Start with the information you have.</h2>
+        <p>It takes about a minute to explore a prediction.</p>
+    </div>
+    <a class="button button-light" href="{{ url_for('predict_datapoint') }}">Go to the predictor <span aria-hidden="true">→</span></a>
+</section>
+{% endblock %}
