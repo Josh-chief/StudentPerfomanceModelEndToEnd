@@ -74,3 +74,9 @@ requirements.txt        Python dependencies
 The app is deployed on Render from the `main` branch. The `Dockerfile` installs the requirements and starts the Flask WSGI app with Gunicorn, binding to Render's `PORT`.
 
 The current service uses Render's Free plan. Free instances spin down when idle, so the first request after inactivity may take around 50 seconds or longer. New commits pushed to `main` trigger an automatic deployment.
+
+## License
+
+The project's original source code is licensed under the MIT License. See [LICENSE](./LICENSE).
+
+Datasets, model artifacts, and third-party dependencies may have separate terms; check their sources before reusing them.
