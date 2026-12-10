@@ -42,6 +42,13 @@
             margin-bottom: 20px;
         }
 
+        .field-hint {
+            margin: 6px 0 0;
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
         label {
             font-weight: 600;
             margin-bottom: 8px;
@@ -113,7 +120,7 @@
             </div>
 
             <div class="mb-3">
-                <label>Race or Ethnicity</label>
+                <label>Race/Ethnicity group (dataset category)</label>
                 <select name="ethnicity" required>
                     <option class="placeholder" selected disabled value="">Select Ethnicity</option>
                     <option value="group A">Group A</option>
@@ -122,6 +129,7 @@
                     <option value="group D">Group D</option>
                     <option value="group E">Group E</option>
                 </select>
+                <p class="field-hint">Groups A-E are anonymized dataset labels; the data does not say which real-world ethnicities they represent. If you do not know a student's dataset group, do not guess.</p>
             </div>
 
             <div class="mb-3">
